@@ -1,36 +1,135 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📚 StackLog - スマート学習トラッカー
 
-## Getting Started
+毎日の学習を記録・分析し、継続的な成長をサポートする学習管理アプリケーションです。
 
-First, run the development server:
+## ✨ 主な機能
+
+### 📊 ダッシュボード
+
+- **今日の学習サマリー**: 本日の学習時間、目標達成率をリアルタイムで表示
+- **目標プログレスバー**: 日々の目標勉強時間に対する達成度を視覚化
+- **目標達成日数**: これまでに目標を達成した日数をカウント
+- **連続学習ストリーク**: 🔥 連続で学習した日数を表示
+- **未完了タスク一覧**: 今日やるべきタスクを優先度順に表示
+- **クイックタスク追加**: ダッシュボードから直接タスクを作成
+- **タスク一括削除**: 選択モードで複数タスクをまとめて削除
+- **最近のログ**: 直近の学習記録をカテゴリ色付きで表示
+
+### ✅ タスク管理 (`/tasks`)
+
+- **タスクの作成・編集・削除**: 学習タスクを自由に管理
+- **詳細モード**: タスクにメモ、目標時間、カテゴリを設定可能
+- **優先度設定**: 高・中・低の3段階で優先度を管理
+- **スケジュール機能**: 日付指定 / 毎日 / 曜日指定の繰り返し設定
+- **タスク通知リマインダー**: 指定時間前に通知を受け取る（10分前、30分前など）
+- **ドラッグ＆ドロップ並び替え**: 直感的にタスクの順番を変更
+- **カテゴリ絞り込み**: カテゴリ別にタスクをフィルタリング
+- **選択モード一括削除**: 複数タスクを選択してまとめて削除
+- **レポート連携**: タスクに「レポートに同期」を有効にすると学習レポートの予定に自動反映
+
+### 📈 学習レポート (`/stats`)
+
+- **期間切り替え**: 1日 / 1週間 / 1ヶ月 / 3ヶ月 / 1年でデータを表示
+- **日付ナビゲーション**: 全期間で前後移動、カレンダーから日付選択
+- **統計カード** (クリックで詳細表示):
+  - 📕 **合計学習時間**: 時間/分/日数/日平均を表示
+  - 📅 **学習日数**: 学習した日数とMAX日別学習時間
+  - 🔥 **現在のストリーク**: 連続学習日数、MAX連続日数、目標達成日数・連続日数
+- **カテゴリ別積み上げグラフ**: 週・月・年でカテゴリ別の学習時間を色分け表示
+- **カテゴリ別内訳**: 円グラフとリストでカテゴリ別の詳細を確認
+- **1日ビュー: プラン vs 実績**:
+  - 縦型タイムラインで「理想のスケジュール（プラン）」と「実際の学習ログ」を並べて比較
+  - プランの作成・編集・削除
+  - 「タスクから追加」「昨日のログをコピー」「テンプレート保存/読み込み」
+- **ログの編集・削除**: 過去の学習記録を修正可能
+
+### 📅 カレンダー (`/calendar`)
+
+- **月間カレンダー表示**: 1ヶ月の学習記録を俯瞰
+- **目標達成リング**: 各日に目標達成率を示す円形プログレスリングを表示
+  - 灰色: 0%
+  - エメラルド: 達成途中
+  - イエロー: 100%以上達成
+- **日付クリックで詳細表示**: その日の学習ログを確認
+
+### ⚙️ 設定 (`/settings`)
+
+- **日別目標時間**: 1日あたりの目標学習時間を設定
+- **カテゴリ管理**: カテゴリの追加・削除
+- **カテゴリ別カラー設定**: 各カテゴリに色を割り当て、グラフやバッジに反映
+
+### 🎨 デザイン & UX
+
+- **ダーク/ライトモード**: ワンクリックでテーマ切り替え（システム設定にも対応）
+- **Noto Sans JP フォント**: 美しい日本語テキスト表示
+- **モダンUI**: Glassmorphism、スムーズアニメーション、レスポンシブデザイン
+- **カテゴリカラーコーディング**: ログ、グラフ、バッジに統一的にカテゴリ色を反映
+
+## 🛠️ 技術スタック
+
+| カテゴリ         | 技術                                                                        |
+| ---------------- | --------------------------------------------------------------------------- |
+| フレームワーク   | [Next.js](https://nextjs.org/) 16 (App Router)                              |
+| 言語             | TypeScript                                                                  |
+| スタイリング     | [Tailwind CSS](https://tailwindcss.com/) v4                                 |
+| UIコンポーネント | [shadcn/ui](https://ui.shadcn.com/) + [Radix UI](https://www.radix-ui.com/) |
+| グラフ           | [Recharts](https://recharts.org/)                                           |
+| 日付処理         | [date-fns](https://date-fns.org/)                                           |
+| D&D              | [@dnd-kit](https://dndkit.com/)                                             |
+| テーマ           | [next-themes](https://github.com/pacocoursey/next-themes)                   |
+| アイコン         | [Lucide React](https://lucide.dev/)                                         |
+| データ保存       | LocalStorage                                                                |
+
+## 🚀 はじめ方
+
+### 前提条件
+
+- Node.js 18以上
+- npm
+
+### インストール & 起動
 
 ```bash
+# リポジトリをクローン
+git clone https://github.com/ma-saya/StackLog.git
+cd StackLog
+
+# 依存関係をインストール
+npm install
+
+# 開発サーバーを起動
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで [http://localhost:3000](http://localhost:3000) を開いてください。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 プロジェクト構成
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/                    # Next.js App Router ページ
+│   ├── page.tsx            # ダッシュボード
+│   ├── calendar/           # カレンダー画面
+│   ├── log/new/            # ログ作成画面
+│   ├── settings/           # 設定画面
+│   ├── stats/              # 学習レポート画面
+│   └── tasks/              # タスク管理画面
+├── components/             # Reactコンポーネント
+│   ├── ui/                 # shadcn/ui ベースコンポーネント
+│   ├── CategoryPills.tsx   # カテゴリ選択UI
+│   ├── CategorySelect.tsx  # カテゴリドロップダウン
+│   ├── DayComparisonView.tsx  # プラン vs 実績ビュー
+│   ├── NotificationManager.tsx # タスクリマインダー通知
+│   ├── TaskActionModal.tsx # タスク完了/作成モーダル
+│   ├── ThemeProvider.tsx   # テーマプロバイダー
+│   └── ThemeToggle.tsx     # テーマ切り替えボタン
+├── lib/                    # ユーティリティ & データ管理
+│   ├── store.ts            # LocalStorage CRUD操作
+│   ├── logic.ts            # ストリーク・目標計算ロジック
+│   └── utils.ts            # 共通ユーティリティ
+└── types/                  # TypeScript 型定義
+```
 
-## Learn More
+## 📄 ライセンス
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
